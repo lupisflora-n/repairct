@@ -28,10 +28,18 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Package the published page and approved assets
+        run: |
+          mkdir -p dist/assets/images/works dist/assets/logos
+          cp index.html style.css script.js robots.txt sitemap.xml dist/
+          cp assets/logos/repairct-{r,wordmark}-flow.svg dist/assets/logos/
+          cp assets/images/{area-map-kanto-service-area.svg,placeholder-hero-material.jpg} dist/assets/images/
+          cp assets/images/works/{burn-mark,door,floor-fade,floor-scratch,frame-scratch}-{before,after}.jpg dist/assets/images/works/
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
 
       - name: Deploy to GitHub Pages
         id: deployment
